@@ -24,7 +24,6 @@
 
       if (url.includes("/GifSearch?") || url.includes("/GifSearchQuery") || url.includes("/gifPickerButtonQuery")) {
         const params = JSON.parse(parsed.searchParams.get("variables") || "{}");
-        console.log(params)
         if (!params.query) {
           return {action: "trending"}
         }
@@ -78,6 +77,7 @@
   };
 
   // Intercept XHR requests (for Post/Reply)
+  // TODO: Remove once the old frontend is fully retired
   const _open = XMLHttpRequest.prototype.open;
   const _send = XMLHttpRequest.prototype.send;
   const MATCH = Symbol();
