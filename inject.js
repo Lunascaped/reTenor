@@ -22,8 +22,12 @@
     try {
       const parsed = new URL(url, location.origin);
 
-      if (url.includes("/GifSearch?") || url.includes("/GifSearchQuery")) {
+      if (url.includes("/GifSearch?") || url.includes("/GifSearchQuery") || url.includes("/gifPickerButtonQuery")) {
         const params = JSON.parse(parsed.searchParams.get("variables") || "{}");
+        console.log(params)
+        if (!params.query) {
+          return {action: "trending"}
+        }
         return { action: "search", query: params.query || "", cursor: params.cursor || "" };
       }
       if (url.includes("/GifEnumerateCategory?") || url.includes("/GifEnumerateCategoryQuery")) {
@@ -33,13 +37,13 @@
     return null;
   }
 
-  function mergeGifs(orig, tenor, match) {    
+  function mergeGifs(orig, tenor, match) {
     let gifArray = 'gif_search_slice';
     if (match.action === 'trending') gifArray = 'gif_enumerate_category_slice';
-    
+
     const origGifs = orig.data[gifArray]?.items;
     const tenorGifs = tenor.data[gifArray].items;
-        
+
     if (origGifs.length) {
       tenor.data[gifArray].items = Array.from(
         { length: Math.max(tenorGifs.length, origGifs.length) },
@@ -59,7 +63,7 @@
 
     const origFetch = await _fetch.apply(this, arguments);
     const origResponse = await origFetch.json();
-    
+
     return requestTenor(match).then((tenorResponse) => {
       const result = mergeGifs(origResponse, tenorResponse, match);
 
