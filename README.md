@@ -1,6 +1,6 @@
 # reTenor for Twitter
 
-This extension replaces Twitter's GIF search with results from Tenor. Tenor is shutting down their API on June 30th, 2026, so Twitter will no longer be able to search for GIFs on Tenor. This extension will restore that functionality by using the mobile API since [Google has stated the app will still work](https://support.google.com/tenor/answer/10455265#zippy=%2Chow-will-this-affect-users).
+This extension replaces Twitter's GIF search with results from Tenor and Giphy. Tenor is shutting down their API on June 30th, 2026, so Twitter will no longer be able to search for GIFs on Tenor. This extension will restore that functionality by using the mobile API since [Google has stated the app will still work](https://support.google.com/tenor/answer/10455265#zippy=%2Chow-will-this-affect-users).
 
 Please open an issue for any bugs
 
