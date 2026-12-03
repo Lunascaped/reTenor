@@ -22,15 +22,36 @@
     try {
       const parsed = new URL(url, location.origin);
 
-      if (url.includes("/GifSearch?") || url.includes("/GifSearchQuery") || url.includes("/gifPickerButtonQuery")) {
-        const params = JSON.parse(parsed.searchParams.get("variables") || "{}");
-        if (!params.query) {
-          return {action: "trending"}
+      // Timeline
+      if (url.includes("/gifPickerButtonQuery")) {
+        const variables = JSON.parse(
+          parsed.searchParams.get("variables") || "{}",
+        );
+        if (!variables.isSearch || !variables.query) {
+          return { product: "timeline", action: "trending" };
         }
-        return { action: "search", query: params.query || "", cursor: params.cursor || "" };
+
+        return {
+          product: "timeline",
+          action: "search",
+          query: variables.query || "",
+        };
       }
-      if (url.includes("/GifEnumerateCategory?") || url.includes("/GifEnumerateCategoryQuery")) {
-        return { action: "trending" };
+
+      // Chat
+      if (url.includes("/GifEnumerateCategoryQuery")) {
+        // Only "trending" is here so far
+        return { product: "chat", action: "trending" };
+      }
+      if (url.includes("/GifSearchQuery")) {
+        const variables = JSON.parse(
+          parsed.searchParams.get("variables") || "{}",
+        );
+        return {
+          product: "chat",
+          action: "search",
+          query: variables.query || "",
+        };
       }
     } catch {}
     return null;
